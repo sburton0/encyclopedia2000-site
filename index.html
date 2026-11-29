@@ -144,9 +144,10 @@
               <p class="note">Open the file and drag Encyclopedia 2000 to Applications. Have version 0.4.1 or 0.4.2? Download 0.5 here once (those versions can’t update themselves); updates are automatic again from 0.5 on.</p>
             </div>
             <div class="dl" data-os="linux" hidden>
-              <a class="btn primary" href="https://github.com/sburton0/encyclopedia-2000/releases/download/v0.6.2-beta/Encyclopedia-2000-0.6.2-beta-linux-amd64.deb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM4 19h16v2H4z"/></svg><div><b>Download the .deb package</b><span>Ubuntu, Debian, Linux Mint, and similar (64-bit) · updates automatically · 92 MB</span></div></a>
-              <p class="note">Open it with your software installer, or run <code>sudo apt install ./Encyclopedia-2000-0.6.2-beta-linux-amd64.deb</code>. After that, it updates with the rest of your system (Update Manager or Software Updater), so this is the last time you’ll install it by hand.</p>
-              <p class="note">Using Fedora, Arch, or another distribution? More Linux packages are on the way.</p>
+              <a class="btn primary" id="dl-deb" href="https://github.com/sburton0/encyclopedia-2000/releases/download/v0.6.2-beta/Encyclopedia-2000-0.6.2-beta-linux-amd64.deb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM4 19h16v2H4z"/></svg><div><b>Download the .deb package</b><span>Ubuntu, Debian, Linux Mint, and similar · updates automatically · 92 MB</span></div></a>
+              <a class="btn" id="dl-flatpak" href="https://flatpak.encyclopedia2000.com/encyclopedia-2000.flatpakref"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM4 19h16v2H4z"/></svg><div><b>Get the Flatpak</b><span>Fedora, Arch, openSUSE, and any Linux with Flatpak · updates automatically</span></div></a>
+              <p class="note"><b>.deb:</b> open it with your software installer, or run <code>sudo apt install ./Encyclopedia-2000-0.6.2-beta-linux-amd64.deb</code>. After that, it updates with the rest of your system.</p>
+              <p class="note"><b>Flatpak:</b> open the file in your software center (Software or Discover), or run <code>flatpak install https://flatpak.encyclopedia2000.com/encyclopedia-2000.flatpakref</code>. It updates with your other apps. The first time, Flatpak may also download the shared parts Electron apps use, from Flathub.</p>
             </div>
             <p class="note">Requires Windows 10 or 11, macOS 13 or later, or 64-bit Linux. An internet connection, or an offline library. · <a href="https://github.com/sburton0/encyclopedia-2000/releases">All versions and release notes</a></p>
           </div>
@@ -253,6 +254,11 @@
   };
   document.querySelectorAll('.os-tabs button').forEach((b) => b.addEventListener('click', () => showOS(b.dataset.os)));
   showOS(guess);
+  // On Linux that isn't Debian-based (Fedora's and openSUSE's Firefox name the distribution), the Flatpak comes first.
+  if (guess === 'linux' && /Fedora|openSUSE|SUSE|Arch|Manjaro/i.test(navigator.userAgent)) {
+    const deb = document.getElementById('dl-deb'), fp = document.getElementById('dl-flatpak');
+    deb.before(fp); fp.classList.add('primary'); deb.classList.remove('primary');
+  }
   document.getElementById('hero-os').textContent = 'for ' + OS_NAMES[guess];
   // Phones can't run the app, so the top button leads to the "send the link to your computer" panel instead.
   if (isPhone) document.querySelector('#hero-dl > span').textContent = 'Get it for your computer';
